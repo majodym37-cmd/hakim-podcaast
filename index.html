@@ -434,5 +434,163 @@ if (modalIcon) {
     #waFloat { padding: 10px 14px !important; font-size: 12px !important; bottom: 14px !important; left: 14px !important; }
   }
 </style>
+  <script>
+  (function () {
+    var sel = document.getElementById('worldLangSelect');
+    if (!sel) return;
+    sel.innerHTML =
+      '<option value="en">🇬🇧 English</option>' +
+      '<option value="so">🇸🇴 Soomaali (الصومالية)</option>' +
+      '<option value="ar">🇸🇦 العربية (Arabic)</option>' +
+      '<option value="fr">🇫🇷 Français</option>' +
+      '<option value="tr">🇹🇷 Türkçe</option>';
+
+    var dict = {
+      en: {
+        dir: 'ltr',
+        sub: 'Media Production & Digital Growth',
+        bookBtn: 'Book Session',
+        badge: '🎥 Video Shooting • 🎙️ Podcast Studio • 📱 Social Media Ads',
+        heroH: 'Elevate Your Voice, Visuals & Social Media Presence',
+        heroP: 'At Hakim Podcast, we produce high-impact podcasts, cinematic video shoots, professional photography, and data-driven advertising campaigns to grow your Facebook, Instagram, and TikTok accounts.',
+        startBtn: 'Start Your Project',
+        expBtn: 'Explore Services',
+        s1: 'Podcast Episodes', s2: 'Cinema Video Shooting', s3: 'Social Views Generated', s4: 'Account Management',
+        secTitle: 'Our Creative & Marketing Services',
+        c1H: 'Podcast Meeting & Studio', c1P: 'Full multi-camera podcast recording, crystal-clear studio audio, guest hosting setup, and professional editing ready for YouTube & Spotify.',
+        c2H: 'Video Shooting & Production', c2P: 'High-resolution commercial videos, reels, interviews, and promotional brand films with professional lighting and color grading.',
+        c3H: 'Photography Maker', c3P: 'Creative portrait sessions, product photography, event coverage, and studio branding shoots that make your business stand out.',
+        c4H: 'Social Media Marketing & Ads', c4P: 'Complete management, content creation, and targeted paid advertising campaigns to scale your audience and engagement.',
+        estH: '🧮 Instant Package Estimator', estP: 'Select a service and duration/months to estimate your production or marketing package.',
+        calcBtn: 'Calculate Estimate',
+        bkH: '📩 Book a Session or Campaign', bkP: 'Send your details and the Hakim Podcast team will contact you right away.',
+        confBtn: 'Confirm Request',
+        wH: 'Welcome to Hakim Podcast', wP: 'Your creative studio for professional Podcast Meetings, Video Shooting, Photography, and Social Media Growth across Facebook, Instagram & TikTok.',
+        wBtn: 'Enter Studio 🚀'
+      },
+      so: {
+        dir: 'ltr',
+        sub: 'Soo Saarista Warbaahinta & Kobcinta Baraha Bulshada',
+        bookBtn: 'Ballan Qabso',
+        badge: '🎥 Duubista Muuqaalka • 🎙️ Istuudiyaha Podcast • 📱 Xayeysiinta',
+        heroH: 'Kor U Qaad Codkaaga, Muuqaalkaaga & Barahaaga Bulshada',
+        heroP: 'Hakim Podcast waxaan kuu diyaarinaa barnaamijyo Podcast tayo sare leh, duubista muuqaallo casri ah, sawir-qaadis xirfad leh, iyo xayeysiin kobcisa akoonnadaada Facebook, Instagram, iyo TikTok.',
+        startBtn: 'Bilow Mashruucaaga',
+        expBtn: 'Adeegyada Eeg',
+        s1: 'Qaybaha Podcast', s2: 'Duubista 4K', s3: 'Daawashada Baraha', s4: 'Maamulka Akoonnada',
+        secTitle: 'Adeegyadayada Hal-abuurka & Suuqgeynta',
+        c1H: 'Kulanka & Istuudiyaha Podcast', c1P: 'Duubis kamarado badan leh, cod nadiif ah, martigelin heer sare ah, iyo tafatir xirfad leh oo diyaar u ah YouTube & Spotify.',
+        c2H: 'Duubista & Soo Saarista Muuqaalka', c2P: 'Muuqaallo xayeysiis ah, Reels, waraysiyo, iyo filimaan ganacsi oo leh iftiin iyo midabayn xirfad leh.',
+        c3H: 'Sawir Qaadista Xirfadaysan', c3P: 'Sawirro hal-abuur leh, sawirrada alaabta, daboolista munaasabadaha, iyo sawirrada ganacsigaaga.',
+        c4H: 'Suuqgeynta & Xayeysiinta Baraha Bulshada', c4P: 'Maamul buuxa, abuurista nuxurka, iyo ololeyaal xayeysiis ah oo kordhiya macaamiishaada.',
+        estH: '🧮 Qiimeeyaha Xirmooyinka', estP: 'Dooro adeegga iyo muddada si aad u ogaato qiimaha qiyaasta ah.',
+        calcBtn: 'Xisaabi Qiimaha',
+        bkH: '📩 Dalbo Kulanka ama Xayeysiinta', bkP: 'Soo dir xogtaada kooxda Hakim Podcast ayaa kugula soo xiriiri doonta isla markiiba.',
+        confBtn: 'Xaqiiji Dalabka',
+        wH: 'Ku Soo Dhawoow Hakim Podcast', wP: 'Istuudiyahaaga hal-abuurka ee Podcast, Duubista Muuqaalka, Sawir-qaadista, iyo Kobcinta Facebook, Instagram & TikTok.',
+        wBtn: 'Gal Istuudiyaha 🚀'
+      },
+      ar: {
+        dir: 'rtl',
+        sub: 'الإنتاج الإعلامي والتسويق الرقمي',
+        bookBtn: 'احجز جلسة',
+        badge: '🎥 تصوير فيديو • 🎙️ استوديو بودكاست • 📱 إعلانات سوشيال ميديا',
+        heroH: 'ارتقِ بصوتك وصورتك وحضورك الرقمي باحترافية',
+        heroP: 'في Hakim Podcast ننتج حلقات بودكاست احترافية، وتصوير فيديو سينمائي، وتصوير فوتوغرافي إبداعي، وحملات إعلانية لتكبير حساباتك على فيسبوك وإنستغرام وتيك توك.',
+        startBtn: 'ابدأ مشروعك الآن',
+        expBtn: 'استكشف الخدمات',
+        s1: 'حلقة بودكاست', s2: 'تصوير سينمائي', s3: 'مشاهدة محققة', s4: 'إدارة الحسابات',
+        secTitle: 'خدماتنا الإبداعية والتسويقية',
+        c1H: 'استوديو البودكاست واللقاءات', c1P: 'تسجيل بودكاست متعدد الكاميرات، صوت استوديو نقي، وتجهيز استضافة الضيوف مع مونتاج احترافي جاهز للنشر.',
+        c2H: 'تصوير وإنتاج الفيديو', c2P: 'فيديوهات إعلانية عالية الدقة، ريلز، مقابلات، وأفلام ترويجية بإضاءة وتلوين سينمائي.',
+        c3H: 'التصوير الفوتوغرافي الاحترافي', c3P: 'جلسات تصوير إبداعية، تصوير منتجات، تغطية فعاليات، وتصوير الهوية التجارية.',
+        c4H: 'التسويق وإدارة حسابات التواصل', c4P: 'إدارة متكاملة، صناعة محتوى، وحملات إعلانية ممولة لزيادة المتابعين والمبيعات.',
+        estH: '🧮 حاسبة الباقات الفورية', estP: 'اختر الخدمة والمدة لمعرفة التكلفة التقديرية لمشروعك فوراً.',
+        calcBtn: 'احسب التكلفة',
+        bkH: '📩 احجز جلسة أو حملة إعلانية', bkP: 'أرسل بياناتك وسيتواصل معك فريق Hakim Podcast مباشرة عبر الواتساب.',
+        confBtn: 'تأكيد الطلب',
+        wH: 'أهلاً بك في Hakim Podcast', wP: 'استوديو الإبداع لإنتاج البودكاست، تصوير الفيديو، التصوير الفوتوغرافي، وإدارة وتكبير حسابات فيسبوك وإنستغرام وتيك توك.',
+        wBtn: 'دخول إلى الاستوديو 🚀'
+      },
+      fr: {
+        dir: 'ltr',
+        sub: 'Production Média & Croissance Digitale',
+        bookBtn: 'Réserver',
+        badge: '🎥 Vidéo • 🎙️ Studio Podcast • 📱 Marketing Social',
+        heroH: 'Élevez Votre Voix, Vos Visuels & Votre Présence',
+        heroP: 'Chez Hakim Podcast, nous produisons des podcasts, des vidéos cinématographiques, des photos professionnelles et des campagnes publicitaires Facebook, Instagram et TikTok.',
+        startBtn: 'Démarrer un Projet',
+        expBtn: 'Nos Services',
+        s1: 'Épisodes Podcast', s2: 'Vidéo Cinéma', s3: 'Vues Générées', s4: 'Gestion de Comptes',
+        secTitle: 'Nos Services Créatifs & Marketing',
+        c1H: 'Studio & Réunion Podcast', c1P: 'Enregistrement multi-caméras, son studio cristallin et montage professionnel prêt pour YouTube & Spotify.',
+        c2H: 'Tournage & Production Vidéo', c2P: 'Vidéos commerciales haute résolution, Reels, interviews et films de marque.',
+        c3H: 'Photographie Professionnelle', c3P: 'Portraits créatifs, photos de produits et couverture d’événements.',
+        c4H: 'Marketing & Publicité Sociale', c4P: 'Gestion complète, création de contenu et campagnes publicitaires ciblées.',
+        estH: '🧮 Estimateur de Forfait', estP: 'Sélectionnez un service pour estimer votre budget.',
+        calcBtn: 'Calculer',
+        bkH: '📩 Réserver une Session', bkP: 'Envoyez vos coordonnées et notre équipe vous contactera.',
+        confBtn: 'Confirmer',
+        wH: 'Bienvenue chez Hakim Podcast', wP: 'Votre studio créatif pour Podcast, Vidéo, Photographie et croissance sur Facebook, Instagram & TikTok.',
+        wBtn: 'Entrer au Studio 🚀'
+      },
+      tr: {
+        dir: 'ltr',
+        sub: 'Medya Prodüksiyon & Dijital Büyüme',
+        bookBtn: 'Rezervasyon',
+        badge: '🎥 Video Çekimi • 🎙️ Podcast Stüdyosu • 📱 Sosyal Medya',
+        heroH: 'Sesinizi, Görsellerinizi ve Sosyal Medyanızı Yükseltin',
+        heroP: 'Hakim Podcast olarak profesyonel podcast, sinematik video çekimi, fotoğrafçılık ve Facebook, Instagram, TikTok reklam kampanyaları üretiyoruz.',
+        startBtn: 'Projeye Başla',
+        expBtn: 'Hizmetleri Keşfet',
+        s1: 'Podcast Bölümü', s2: 'Sinema Çekimi', s3: 'Sosyal İzlenme', s4: 'Hesap Yönetimi',
+        secTitle: 'Yaratıcı ve Pazarlama Hizmetlerimiz',
+        c1H: 'Podcast Stüdyosu', c1P: 'Çok kameralı podcast kaydı, kristal netliğinde stüdyo sesi ve profesyonel kurgu.',
+        c2H: 'Video Çekimi ve Prodüksiyon', c2P: 'Yüksek çözünürlüklü reklam videoları, Reels ve tanıtım filmleri.',
+        c3H: 'Profesyonel Fotoğrafçılık', c3P: 'Yaratıcı portre çekimleri, ürün fotoğrafçılığı ve etkinlik çekimleri.',
+        c4H: 'Sosyal Medya Pazarlama', c4P: 'Tam hesap yönetimi, içerik üretimi ve hedefli reklam kampanyaları.',
+        estH: '🧮 Paket Hesaplayıcı', estP: 'Tahmini bütçenizi hesaplamak için bir hizmet seçin.',
+        calcBtn: 'Hesapla',
+        bkH: '📩 Seans veya Kampanya Ayırtın', bkP: 'Bilgilerinizi gönderin, ekibimiz sizinle iletişime geçsin.',
+        confBtn: 'Talebi Onayla',
+        wH: 'Hakim Podcast’e Hoş Geldiniz', wP: 'Podcast, Video Çekimi, Fotoğrafçılık ve Facebook, Instagram & TikTok büyümesi için yaratıcı stüdyonuz.',
+        wBtn: 'Stüdyoya Gir 🚀'
+      }
+    };
+
+    sel.onchange = function () {
+      var t = dict[sel.value] || dict.en;
+      document.documentElement.dir = t.dir;
+      document.querySelector('.brand span').textContent = t.sub;
+      document.querySelector('.nav-right .btn-primary').textContent = t.bookBtn;
+      document.querySelector('.hero .badge').textContent = t.badge;
+      document.querySelector('.hero h2').textContent = t.heroH;
+      document.querySelector('.hero p').textContent = t.heroP;
+      var heroBtns = document.querySelectorAll('.hero .btn');
+      if (heroBtns[0]) heroBtns[0].textContent = t.startBtn;
+      if (heroBtns[1]) heroBtns[1].textContent = t.expBtn;
+      var stats = document.querySelectorAll('.stat-box span');
+      if (stats[0]) stats[0].textContent = t.s1;
+      if (stats[1]) stats[1].textContent = t.s2;
+      if (stats[2]) stats[2].textContent = t.s3;
+      if (stats[3]) stats[3].textContent = t.s4;
+      document.querySelector('.section-title').textContent = t.secTitle;
+      var cards = document.querySelectorAll('.services-grid .card');
+      if (cards[0]) { cards[0].querySelector('h3').textContent = t.c1H; cards[0].querySelector('p').textContent = t.c1P; }
+      if (cards[1]) { cards[1].querySelector('h3').textContent = t.c2H; cards[1].querySelector('p').textContent = t.c2P; }
+      if (cards[2]) { cards[2].querySelector('h3').textContent = t.c3H; cards[2].querySelector('p').textContent = t.c3P; }
+      if (cards[3]) { cards[3].querySelector('h3').textContent = t.c4H; cards[3].querySelector('p').textContent = t.c4P; }
+      var bCards = document.querySelectorAll('#booking .card');
+      if (bCards[0]) { bCards[0].querySelector('h3').textContent = t.estH; bCards[0].querySelector('p').textContent = t.estP; bCards[0].querySelector('button').textContent = t.calcBtn; }
+      if (bCards[1]) { bCards[1].querySelector('h3').textContent = t.bkH; bCards[1].querySelector('p').textContent = t.bkP; bCards[1].querySelector('button').textContent = t.confBtn; }
+      var wBox = document.querySelector('#hkWelcome > div');
+      if (wBox) {
+        wBox.querySelector('h2').textContent = t.wH;
+        wBox.querySelector('p').textContent = t.wP;
+        wBox.querySelector('button').textContent = t.wBtn;
+      }
+    };
+  })();
+</script>             
 </body>
 </html>
