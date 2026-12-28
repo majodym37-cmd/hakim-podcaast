@@ -340,11 +340,15 @@
       opt.textContent = item[1];
       sel.appendChild(opt);
     });
-    sel.onchange = function () {
-      if (!sel.value) return;
-      
-    var target = window.location.href;
-      window.location.href = 'https://' + 'translate.' + 'google.com' + '/translate?sl=en&tl=' + sel.value + '&u=' + encodeURIComponent(target);
+   sel.onchange = function () {
+  if (!sel.value) return;
+  var orig = 'https://' + 'majodym37-cmd' + '.github.io/hakim-podcaast/';
+  if (sel.value === 'en') {
+    window.location.href = orig;
+  } else {
+    window.location.href = 'https://' + 'translate.' + 'google.com' + '/translate?sl=en&tl=' + sel.value + '&u=' + encodeURIComponent(orig);
+  }
+};
     };
     nav.insertBefore(sel, nav.firstChild);
   })();
