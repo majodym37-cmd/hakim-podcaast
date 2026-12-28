@@ -342,8 +342,9 @@
     });
     sel.onchange = function () {
       if (!sel.value) return;
-      var target = 'https://' + 'majodym37-cmd.github.io/hakim-podcaast/';
-      window.location.href = 'https://' + 'translate.' + 'google.com'/translate?sl=en&tl=' + sel.value + '&u=' + encodeURIComponent(target);
+      
+    var target = window.location.href;
+      window.location.href = 'https://' + 'translate.' + 'google.com' + '/translate?sl=en&tl=' + sel.value + '&u=' + encodeURIComponent(target);
     };
     nav.insertBefore(sel, nav.firstChild);
   })();
