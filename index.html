@@ -361,13 +361,15 @@
       logo.innerHTML = '<img src="' + imgSrc + '" alt="Hakim Podcast" style="width:100%;height:100%;object-fit:cover;border-radius:12px;">';
       logo.style.padding = '2px';
     }
-    var modalIcon = document.querySelector('#hkWelcome > div > div:first-child');
-    if (modalIcon) {
-      modalIcon.style.width = '100%';
-      modalIcon.style.height = '170px';
-      modalIcon.style.padding = '3px';
-      modalIcon.innerHTML = '<img src="' + imgSrc + '" alt="Hakim Podcast Studio" style="width:100%;height:100%;object-fit:cover;border-radius:17px;">';
-    }
+  var modalIcon = document.querySelector('#hkWelcome > div > div:first-child');
+if (modalIcon) {
+  modalIcon.style.width = '100%';
+  modalIcon.style.height = '185px';
+  modalIcon.style.marginBottom = '18px';
+  modalIcon.style.overflow = 'hidden';
+  modalIcon.style.padding = '0';
+  modalIcon.innerHTML = '<img src="' + imgSrc + '" alt="Hakim Podcast Studio" style="width:100%;height:100%;object-fit:cover;object-position:top center;border-radius:17px;display:block;">';
+}
     var heroP = document.querySelector('.hero p');
     if (heroP && !document.getElementById('studioShowcase')) {
       var box = document.createElement('div');
