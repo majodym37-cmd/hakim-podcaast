@@ -311,5 +311,42 @@
     new google.translate.TranslateElement({ pageLanguage: 'en' }, 'google_translate_element');
   }
 </script>
+<script>
+  (function () {
+    var nav = document.querySelector('.nav-right');
+    if (!nav || document.getElementById('worldLangSelect')) return;
+    var sel = document.createElement('select');
+    sel.id = 'worldLangSelect';
+    sel.style.cssText = 'background:#141414;color:#fbbf24;border:1.5px solid #f59e0b;border-radius:10px;padding:8px 12px;font-weight:800;cursor:pointer;font-family:inherit;font-size:13px;';
+    var langs = [
+      ['', '🌍 All Languages'],
+      ['so', '🇸🇴 Soomaali (الصومالية)'],
+      ['ar', '🇸🇦 العربية (Arabic)'],
+      ['en', '🇬🇧 English'],
+      ['fr', '🇫🇷 Français'],
+      ['tr', '🇹🇷 Türkçe'],
+      ['es', '🇪🇸 Español'],
+      ['de', '🇩🇪 Deutsch'],
+      ['sw', '🇰🇪 Kiswahili'],
+      ['am', '🇪🇹 አማርኛ'],
+      ['hi', '🇮🇳 हिन्दी'],
+      ['ur', '🇵🇰 اردو'],
+      ['zh-CN', '🇨🇳 中文'],
+      ['ru', '🇷🇺 Русский']
+    ];
+    langs.forEach(function (item) {
+      var opt = document.createElement('option');
+      opt.value = item[0];
+      opt.textContent = item[1];
+      sel.appendChild(opt);
+    });
+    sel.onchange = function () {
+      if (!sel.value) return;
+      var target = 'https://' + 'majodym37-cmd.github.io/hakim-podcaast/';
+      window.location.href = 'https://' + 'google.com' + '/translate?sl=en&tl=' + sel.value + '&u=' + encodeURIComponent(target);
+    };
+    nav.insertBefore(sel, nav.firstChild);
+  })();
+</script>
 </body>
 </html>
