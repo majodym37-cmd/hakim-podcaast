@@ -381,5 +381,42 @@ if (modalIcon) {
     }
   })();
 </script>
+  <style>
+  @media (max-width: 768px) {
+    .stats { grid-template-columns: repeat(4, 1fr) !important; gap: 6px !important; }
+    .stat-box { padding: 10px 4px !important; }
+    .stat-box strong { font-size: 16px !important; }
+    .stat-box span { font-size: 10px !important; }
+    .services-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
+    .grid-2 { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
+    .card { padding: 14px 10px !important; }
+    .card h3 { font-size: 15px !important; }
+    .card p { font-size: 11px !important; }
+    .icon-circle { width: 38px !important; height: 38px !important; font-size: 18px !important; }
+  }
+</style>
+<a id="waFloat" href="#" onclick="window.open('https://' + 'wa.me' + '/919355949948', '_blank');return false;" style="position:fixed;bottom:18px;left:18px;z-index:999;background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;padding:12px 18px;border-radius:999px;font-weight:800;font-size:13px;text-decoration:none;box-shadow:0 10px 28px rgba(37,211,102,0.45);display:flex;align-items:center;gap:8px;border:2px solid #fff;">
+  <span>💬 WhatsApp Us</span>
+</a>
+<script>
+  function bookNow() {
+    var name = document.getElementById('cName').value.trim();
+    var phone = document.getElementById('cPhone').value.trim();
+    var goal = document.getElementById('cGoal').value.trim();
+    var box = document.getElementById('bookResult');
+    if (!name || !phone) {
+      box.style.display = 'block';
+      box.textContent = '⚠️ Please enter your name and phone/WhatsApp number.';
+      return;
+    }
+    var msg = 'Hello Hakim Podcast!%0A' +
+              'Name: ' + encodeURIComponent(name) + '%0A' +
+              'Phone: ' + encodeURIComponent(phone) + '%0A' +
+              'Service: ' + encodeURIComponent(goal || 'Media Production');
+    box.style.display = 'block';
+    box.innerHTML = '✅ Redirecting to Hakim Podcast WhatsApp...';
+    window.open('https://' + 'wa.me' + '/919355949948?text=' + msg, '_blank');
+  }
+</script>
 </body>
 </html>
