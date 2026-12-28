@@ -353,5 +353,31 @@
     nav.insertBefore(sel, nav.firstChild);
   })();
 </script>
+  <script>
+  (function () {
+    var imgSrc = encodeURI('WhatsApp Image 2026-12-28 at 8.39.23 PM.jpeg');
+    var logo = document.querySelector('.logo-box');
+    if (logo) {
+      logo.innerHTML = '<img src="' + imgSrc + '" alt="Hakim Podcast" style="width:100%;height:100%;object-fit:cover;border-radius:12px;">';
+      logo.style.padding = '2px';
+    }
+    var modalIcon = document.querySelector('#hkWelcome > div > div:first-child');
+    if (modalIcon) {
+      modalIcon.style.width = '100%';
+      modalIcon.style.height = '170px';
+      modalIcon.style.padding = '3px';
+      modalIcon.innerHTML = '<img src="' + imgSrc + '" alt="Hakim Podcast Studio" style="width:100%;height:100%;object-fit:cover;border-radius:17px;">';
+    }
+    var heroP = document.querySelector('.hero p');
+    if (heroP && !document.getElementById('studioShowcase')) {
+      var box = document.createElement('div');
+      box.id = 'studioShowcase';
+      box.style.cssText = 'max-width:780px;margin:0 auto 24px;border-radius:20px;overflow:hidden;border:2px solid #f59e0b;box-shadow:0 18px 45px rgba(245,158,11,0.28);position:relative;';
+      box.innerHTML = '<img src="' + imgSrc + '" alt="Hakim Podcast Studio" style="width:100%;max-height:420px;object-fit:cover;display:block;">' +
+        '<div style="position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,0.78);border:1px solid #f59e0b;color:#fbbf24;padding:5px 14px;border-radius:999px;font-size:12px;font-weight:800;">🎙️ Official Studio • Hakim Podcast</div>';
+      heroP.parentNode.insertBefore(box, heroP.nextSibling);
+    }
+  })();
+</script>
 </body>
 </html>
