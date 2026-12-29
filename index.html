@@ -1212,5 +1212,77 @@ var photos = [
     };
   })();
 </script>
+  <style>
+  body { padding-bottom: 75px !important; }
+  button[onclick="shareStudio()"] {
+    font-size: 12px !important;
+    padding: 10px 16px !important;
+    max-width: 90% !important;
+  }
+</style>
+<script>
+  (function () {
+    var sel = document.getElementById('worldLangSelect');
+    var adCard = Array.from(document.querySelectorAll('div')).find(function (el) {
+      return el.textContent && el.textContent.indexOf('هل أعجبك تصميم هذا الموقع؟') !== -1 && el.querySelector('a');
+    });
+    if (!sel || !adCard) return;
+
+    var adDict = {
+      en: {
+        tag: '💻 Web & Digital Platforms Development',
+        title: 'Liked this website design? Order your professional website now!',
+        desc: 'We design corporate websites, studios, stores, and smart platforms in all world languages — Developed by <strong style="color:#fbbf24;">Amjad Al-Baadani</strong>',
+        btn: '🚀 Contact Developer Amjad Al-Baadani (WhatsApp)',
+        share: '🔗 Share Hakim Podcast Link'
+      },
+      so: {
+        tag: '💻 Naqshadeynta & Horumarinta Mareegaha',
+        title: 'Ma ka heshay naqshadda boggan? Dalbo boggaaga rasmiga ah hadda!',
+        desc: 'Waxaan naqshadeynaa mareegaha shirkadaha, istuudiyaha, iyo dukaamada dhammaan luqadaha adduunka — Waxaa diyaariyey <strong style="color:#fbbf24;">Amjad Al-Baadani</strong>',
+        btn: '🚀 La Xiriir Horumariyaha Amjad Al-Baadani (WhatsApp)',
+        share: '🔗 La Wadaag Xiriirka Hakim Podcast'
+      },
+      ar: {
+        tag: '💻 تصميم وتطوير المواقع والمنصات الرقمية',
+        title: 'هل أعجبك تصميم هذا الموقع؟ اطلب موقعك الاحترافي الآن!',
+        desc: 'نُصمم مواقع الشركات، الاستوديوهات، المتاجر، والمنصات الذكية بأحدث التقنيات وجميع لغات العالم — بإشراف المطور: <strong style="color:#fbbf24;">أمجد البعداني</strong>',
+        btn: '🚀 تواصل مع المطور أمجد البعداني (واتساب)',
+        share: '🔗 مشاركة رابط موقع Hakim Podcast'
+      },
+      fr: {
+        tag: '💻 Création de Sites Web & Plateformes',
+        title: 'Vous aimez ce site ? Commandez votre site professionnel maintenant !',
+        desc: 'Nous concevons des sites web, studios et boutiques en toutes langues — Développé par <strong style="color:#fbbf24;">Amjad Al-Baadani</strong>',
+        btn: '🚀 Contacter le Développeur Amjad Al-Baadani (WhatsApp)',
+        share: '🔗 Partager le lien Hakim Podcast'
+      },
+      tr: {
+        tag: '💻 Web ve Dijital Platform Geliştirme',
+        title: 'Bu web sitesi tasarımını beğendiniz mi? Hemen kendi sitenizi sipariş edin!',
+        desc: 'Tüm dünya dillerinde kurumsal siteler, stüdyolar ve mağazalar tasarlıyoruz — Geliştirici: <strong style="color:#fbbf24;">Amjad Al-Baadani</strong>',
+        btn: '🚀 Geliştirici Amjad Al-Baadani ile İletişime Geç (WhatsApp)',
+        share: '🔗 Hakim Podcast Bağlantısını Paylaş'
+      }
+    };
+
+    function updateAdLang() {
+      var t = adDict[sel.value] || adDict.en;
+      var tagEl = adCard.querySelector('div');
+      var h3El = adCard.querySelector('h3');
+      var pEl = adCard.querySelector('p');
+      var aSpan = adCard.querySelector('a span');
+      if (tagEl) tagEl.textContent = t.tag;
+      if (h3El) h3El.textContent = t.title;
+      if (pEl) pEl.innerHTML = t.desc;
+      if (aSpan) aSpan.textContent = t.btn;
+      var shareBtn = document.querySelector('button[onclick="shareStudio()"]');
+      if (shareBtn) shareBtn.textContent = t.share;
+    }
+
+    sel.addEventListener('change', updateAdLang);
+    updateAdLang();
+  })();
+</script>
 </body>
 </html>
