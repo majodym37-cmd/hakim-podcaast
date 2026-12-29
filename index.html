@@ -994,5 +994,39 @@ var photos = [
     };
   })();
 </script>
+  <script>
+  (function () {
+    var modal = document.getElementById('hkWelcome');
+    if (!modal) return;
+    modal.style.display = 'flex';
+    var box = modal.querySelector('div');
+    var btn = box.querySelector('button');
+    if (document.getElementById('welcomeFormWrap')) return;
+
+    var formWrap = document.createElement('div');
+    formWrap.id = 'welcomeFormWrap';
+    formWrap.style.cssText = 'display:flex;flex-direction:column;gap:10px;margin-bottom:14px;';
+    formWrap.innerHTML =
+      '<input type="text" id="wName" placeholder="👤 Your Name / الاسم الكامل" style="width:100%;padding:12px 14px;border-radius:12px;background:#040b18;border:1.5px solid #38bdf8;color:#fff;font-family:inherit;font-size:14px;font-weight:700;text-align:center;">' +
+      '<input type="tel" id="wPhone" placeholder="📱 Phone / WhatsApp (رقم الهاتف)" style="width:100%;padding:12px 14px;border-radius:12px;background:#040b18;border:1.5px solid #38bdf8;color:#fff;font-family:inherit;font-size:14px;font-weight:700;text-align:center;">';
+    box.insertBefore(formWrap, btn);
+
+    btn.onclick = function () {
+      var n = document.getElementById('wName').value.trim();
+      var p = document.getElementById('wPhone').value.trim();
+      if (!n || !p) {
+        alert('⚠️ Please enter your Name and Phone number / يرجى إدخال الاسم ورقم الهاتف');
+        return;
+      }
+      if (document.getElementById('cName')) document.getElementById('cName').value = n;
+      if (document.getElementById('cPhone')) document.getElementById('cPhone').value = p;
+      var heroBadge = document.querySelector('.hero .badge');
+      if (heroBadge) {
+        heroBadge.innerHTML = '👋 Welcome <strong>' + n + '</strong> • 🎥 Hakim Podcast Studio';
+      }
+      modal.style.display = 'none';
+    };
+  })();
+</script>
 </body>
 </html>
