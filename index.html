@@ -591,6 +591,41 @@ if (modalIcon) {
       }
     };
   })();
-</script>             
+</script> 
+  <div style="max-width:760px;margin:28px auto;padding:22px 20px;border-radius:22px;background:linear-gradient(145deg,#120e06,#1c1608);border:2px solid #f59e0b;box-shadow:0 15px 40px rgba(245,158,11,0.25);text-align:center;position:relative;z-index:2;">
+  <div style="display:inline-block;padding:4px 14px;border-radius:999px;background:rgba(245,158,11,0.18);border:1px solid #f59e0b;color:#fbbf24;font-size:12px;font-weight:800;margin-bottom:8px;">💻 تصميم وتطوير المواقع والمنصات الرقمية</div>
+  <h3 style="color:#ffffff;font-size:20px;font-weight:900;margin-bottom:6px;">هل أعجبك تصميم هذا الموقع؟ اطلب موقعك الاحترافي الآن!</h3>
+  <p style="color:#cbd5e1;font-size:14px;margin-bottom:14px;">نُصمم مواقع الشركات، الاستوديوهات، المتاجر، والمنصات الذكية بأحدث التقنيات وجميع لغات العالم — بإشراف المطور: <strong style="color:#fbbf24;">أمجد البعداني</strong></p>
+  <a href="#" onclick="window.open('https://' + 'wa.me' + '/918851635146?text=' + encodeURIComponent('مرحباً أستاذ أمجد البعداني، أعجبني تصميم موقع Hakim Podcast وأرغب في تصميم موقع إلكتروني خاص بي!'), '_blank');return false;" style="display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:14px;background:linear-gradient(135deg,#f59e0b,#ea580c);color:#000000;font-weight:900;font-size:15px;text-decoration:none;box-shadow:0 8px 22px rgba(245,158,11,0.4);">
+    <span>🚀 تواصل مع المطور أمجد البعداني (واتساب)</span>
+  </a>
+</div>
+
+<script>
+  function bookNow() {
+    var name = document.getElementById('cName').value.trim();
+    var phone = document.getElementById('cPhone').value.trim();
+    var goal = document.getElementById('cGoal').value.trim();
+    var box = document.getElementById('bookResult');
+    if (!name || !phone) {
+      box.style.display = 'block';
+      box.textContent = '⚠️ Please enter your name and phone/WhatsApp number.';
+      return;
+    }
+    var now = new Date().toLocaleDateString('en-GB');
+    var msg =
+      '🎙️ *NEW BOOKING REQUEST — HAKIM PODCAST* 🎥%0A' +
+      '━━━━━━━━━━━━━━━━━━━━━━%0A' +
+      '👤 *Client / Brand:* ' + encodeURIComponent(name) + '%0A' +
+      '📱 *WhatsApp / Phone:* ' + encodeURIComponent(phone) + '%0A' +
+      '🎬 *Requested Service:* ' + encodeURIComponent(goal || 'Media Production & Marketing') + '%0A' +
+      '📅 *Date:* ' + encodeURIComponent(now) + '%0A' +
+      '━━━━━━━━━━━━━━━━━━━━━━%0A' +
+      '✨ _Sent via Hakim Podcast Official Website_';
+    box.style.display = 'block';
+    box.innerHTML = '✅ Redirecting to Hakim Podcast WhatsApp...';
+    window.open('https://' + 'wa.me' + '/919355949948?text=' + msg, '_blank');
+  }
+</script>
 </body>
 </html>
