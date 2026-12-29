@@ -836,5 +836,59 @@ if (modalIcon) {
     box-shadow: 0 18px 45px rgba(56, 189, 248, 0.28) !important;
   }
 </style>
+  <style>
+  html, body {
+    background: #061024 !important;
+    background-color: #061024 !important;
+  }
+  #worldLangSelect {
+    background: #0c1c3a !important;
+    color: #38bdf8 !important;
+    border-color: #38bdf8 !important;
+  }
+  .dev-badge {
+    background: #0c1c3a !important;
+    border-color: #38bdf8 !important;
+    color: #e0f2fe !important;
+  }
+  #hkWelcome > div {
+    background: linear-gradient(145deg, #061024, #0c1c3a) !important;
+    border-color: #38bdf8 !important;
+    box-shadow: 0 25px 60px rgba(56, 189, 248, 0.3) !important;
+  }
+  #hkWelcome button {
+    background: linear-gradient(135deg, #38bdf8, #0284c7) !important;
+    color: #ffffff !important;
+  }
+</style>
+<script>
+  (function () {
+    // Update SVG background icons to royal cyan-blue
+    var svgG = document.querySelector('#hk-bg g');
+    if (svgG) svgG.setAttribute('stroke', '#38bdf8');
+
+    // Update Developer Ad Card to match the studio blue & gold palette
+    var adCard = Array.from(document.querySelectorAll('div')).find(function (el) {
+      return el.textContent && el.textContent.indexOf('هل أعجبك تصميم هذا الموقع؟') !== -1 && el.querySelector('a');
+    });
+    if (adCard) {
+      adCard.style.background = 'linear-gradient(145deg, #07142b, #0e244d)';
+      adCard.style.borderColor = '#38bdf8';
+      adCard.style.boxShadow = '0 15px 40px rgba(56, 189, 248, 0.25)';
+      var badge = adCard.querySelector('div');
+      if (badge) {
+        badge.style.background = 'rgba(56, 189, 248, 0.16)';
+        badge.style.borderColor = '#38bdf8';
+        badge.style.color = '#7dd3fc';
+      }
+      var btn = adCard.querySelector('a');
+      if (btn) {
+        btn.style.background = 'linear-gradient(135deg, #38bdf8, #0284c7)';
+        btn.style.color = '#ffffff';
+        btn.style.boxShadow = '0 8px 22px rgba(56, 189, 248, 0.4)';
+      }
+    }
+  })();
+</script>
 </body>
 </html>
