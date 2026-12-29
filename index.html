@@ -900,12 +900,14 @@ if (modalIcon) {
 <script>
   (function () {
     var fallbackImg = encodeURI('WhatsApp Image 2026-12-28 at 8.39.23 PM.jpeg');
-    var photos = [
-      'https://unsplash.com',
-      'https://unsplash.com',
-      'https://unsplash.com',
-      'https://unsplash.com'
-    ];
+   
+    var uBase = 'https://' + 'images.' + 'unsplash.' + 'com/photo-';
+var photos = [
+  uBase + '1590602847861-f357a9332bbc?auto=format&fit=crop&w=800&q=80',
+  uBase + '1579632652768-6cb9dcf85912?auto=format&fit=crop&w=800&q=80',
+  uBase + '1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80',
+  uBase + '1611162617474-5b21e879e113?auto=format&fit=crop&w=800&q=80'
+];
     var portCards = document.querySelectorAll('#portfolioSec .card');
     portCards.forEach(function (card, i) {
       if (card.querySelector('.port-thumb')) return;
