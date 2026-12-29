@@ -1055,6 +1055,75 @@ var photos = [
       document.getElementById('hkWelcome').style.display = 'none';
     };
   })();
-</script> 
+</script>
+  <script>
+  (function () {
+    var sel = document.getElementById('worldLangSelect');
+    if (!sel) return;
+
+    var extraDict = {
+      en: {
+        wTitle: '👋 Welcome, <span style="color:#fbbf24;">{NAME}</span>!',
+        wSub: '✨ Glad to have you at Hakim Podcast Studio • Ready for your project',
+        tags: ['🎙️ PODCAST EPISODE', '🎥 COMMERCIAL VIDEO', '📸 PHOTOGRAPHY', '📈 SOCIAL GROWTH'],
+        views: ['👁️ +850K Views', '👁️ +1.2M Views', '⭐ Studio Quality', '🚀 +300% Reach']
+      },
+      so: {
+        wTitle: '👋 Ku Soo Dhawoow, <span style="color:#fbbf24;">{NAME}</span>!',
+        wSub: '✨ Waan ku faraxsanahay imaanshahaaga Hakim Podcast Studio',
+        tags: ['🎙️ QAYBTA PODCAST', '🎥 MUUQAAL XAYEYSIIS', '📸 SAWIR QAADIS', '📈 KOBCINTA BARAHA'],
+        views: ['👁️ +850K Daawasho', '👁️ +1.2M Daawasho', '⭐ Tayo Sare', '🚀 +300% Gaaris']
+      },
+      ar: {
+        wTitle: '👋 أهلاً بك يا <span style="color:#fbbf24;">{NAME}</span>!',
+        wSub: '✨ يسعدنا تواجدك في استوديو بودكاست حكيم • جاهزون لإبداع مشروعك',
+        tags: ['🎙️ حلقة بودكاست', '🎥 فيديو إعلاني', '📸 تصوير فوتوغرافي', '📈 نمو السوشيال ميديا'],
+        views: ['👁️ +850 ألف مشاهدة', '👁️ +1.2 مليون مشاهدة', '⭐ جودة استوديو', '🚀 +300% وصول']
+      },
+      fr: {
+        wTitle: '👋 Bienvenue, <span style="color:#fbbf24;">{NAME}</span>!',
+        wSub: '✨ Ravi de vous accueillir au Studio Hakim Podcast',
+        tags: ['🎙️ ÉPISODE PODCAST', '🎥 VIDÉO COMMERCIALE', '📸 PHOTOGRAPHIE', '📈 CROISSANCE SOCIALE'],
+        views: ['👁️ +850K Vues', '👁️ +1.2M Vues', '⭐ Qualité Studio', '🚀 +300% Portée']
+      },
+      tr: {
+        wTitle: '👋 Hoş Geldin, <span style="color:#fbbf24;">{NAME}</span>!',
+        wSub: '✨ Hakim Podcast Stüdyosuna hoş geldiniz • Projeniz için hazırız',
+        tags: ['🎙️ PODCAST BÖLÜMÜ', '🎥 TİCARİ VİDEO', '📸 FOTOĞRAFÇILIK', '📈 SOSYAL BÜYÜME'],
+        views: ['👁️ +850B İzlenme', '👁️ +1.2M İzlenme', '⭐ Stüdyo Kalitesi', '🚀 +300% Erişim']
+      }
+    };
+
+    function applyExtraLang() {
+      var lang = sel.value || 'en';
+      var d = extraDict[lang] || extraDict.en;
+      var vName = (document.getElementById('wName') && document.getElementById('wName').value.trim()) ||
+                  (document.getElementById('cName') && document.getElementById('cName').value.trim()) || 'Guest';
+
+      var banner = document.getElementById('vipWelcomeBanner');
+      if (banner) {
+        var divs = banner.querySelectorAll('div');
+        if (divs[0]) divs[0].innerHTML = d.wTitle.replace('{NAME}', vName);
+        if (divs[1]) divs[1].textContent = d.wSub;
+      }
+
+      var portCards = document.querySelectorAll('#portfolioSec .card');
+      portCards.forEach(function (card, idx) {
+        var pill = card.querySelector('.pill');
+        if (pill && d.tags[idx]) pill.textContent = d.tags[idx];
+        var viewSpan = card.querySelector('span[style*="color:#fbbf24"]');
+        if (viewSpan && d.views[idx]) viewSpan.textContent = d.views[idx];
+      });
+    }
+
+    sel.addEventListener('change', applyExtraLang);
+    var enterBtn = document.querySelector('#hkWelcome button');
+    if (enterBtn) {
+      enterBtn.addEventListener('click', function () {
+        setTimeout(applyExtraLang, 50);
+      });
+    }
+  })();
+</script>
 </body>
 </html>
