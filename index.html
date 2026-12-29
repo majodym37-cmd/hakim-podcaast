@@ -1028,5 +1028,33 @@ var photos = [
     };
   })();
 </script>
+  <script>
+  (function () {
+    var btn = document.querySelector('#hkWelcome button');
+    if (!btn) return;
+    btn.onclick = function () {
+      var n = document.getElementById('wName').value.trim();
+      var p = document.getElementById('wPhone').value.trim();
+      if (!n || !p) {
+        alert('⚠️ Please enter your Name and Phone number / يرجى إدخال الاسم ورقم الهاتف');
+        return;
+      }
+      if (document.getElementById('cName')) document.getElementById('cName').value = n;
+      if (document.getElementById('cPhone')) document.getElementById('cPhone').value = p;
+
+      var hero = document.querySelector('.hero');
+      if (hero && !document.getElementById('vipWelcomeBanner')) {
+        var banner = document.createElement('div');
+        banner.id = 'vipWelcomeBanner';
+        banner.style.cssText = 'max-width:660px;margin:0 auto 20px;padding:16px 22px;border-radius:18px;background:linear-gradient(135deg,rgba(56,189,248,0.22),rgba(245,158,11,0.16));border:1.5px solid #38bdf8;box-shadow:0 10px 28px rgba(56,189,248,0.25);';
+        banner.innerHTML =
+          '<div style="font-size:20px;font-weight:900;color:#ffffff;margin-bottom:4px;">👋 Welcome, <span style="color:#fbbf24;">' + n + '</span>!</div>' +
+          '<div style="font-size:13px;font-weight:700;color:#bae6fd;">✨ Glad to have you at Hakim Podcast Studio • Ready for your project</div>';
+        hero.insertBefore(banner, hero.firstChild);
+      }
+      document.getElementById('hkWelcome').style.display = 'none';
+    };
+  })();
+</script> 
 </body>
 </html>
